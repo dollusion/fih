@@ -1,0 +1,69 @@
+default_install_hook_types = ["pre-commit", "pre-push"]
+default_stages = ["pre-commit"]
+
+[[repos]]
+repo = "meta"
+hooks = [
+    { id = "check-useless-excludes" },
+]
+
+[[repos]]
+repo = "builtin"
+hooks = [
+    { id = "trailing-whitespace" },
+    { id = "check-added-large-files", args = ["--enforce-all"] },
+    { id = "check-case-conflict" },
+    { id = "check-illegal-windows-names" },
+    { id = "end-of-file-fixer" },
+    { id = "fix-byte-order-marker" },
+    { id = "check-json" },
+    { id = "check-json5" },
+    { id = "pretty-format-json", args = ["--autofix", "--no-sort-keys"] },
+    { id = "check-toml" },
+    { id = "check-vcs-permalinks" },
+    { id = "check-yaml" },
+    { id = "check-xml" },
+    { id = "mixed-line-ending", args = ["--fix=lf"] },
+    { id = "check-symlinks" },
+    { id = "destroyed-symlinks" },
+    { id = "check-merge-conflict", args = ["--assume-in-merge"] },
+    { id = "detect-private-key" },
+    { id = "no-commit-to-branch", args = ["-b main"] },
+    { id = "check-executables-have-shebangs" },
+    { id = "check-shebang-scripts-are-executable" },
+]
+
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "cargo-fmt"
+name = "cargo fmt"
+language = "system"
+entry = "cargo fmt"
+files = '(\.rs$|(^|/)Cargo\.toml$|(^|/)\.?rustfmt\.toml$)'
+pass_filenames = false
+
+[[repos.hooks]]
+id = "cargo-clippy"
+name = "cargo clippy"
+language = "system"
+entry = "cargo clippy --all-targets --keep-going --locked -- -D warnings"
+files = '(\.rs$|(^|/)Cargo\.(toml|lock)$|^\.cargo/|^rust-toolchain(\.toml)?$|(^|/)\.?clippy\.toml$)'
+pass_filenames = false
+stages = ["pre-push"]
+
+[[repos]]
+repo = "https://github.com/EmbarkStudios/cargo-deny"
+rev = "0.20.2"
+
+[[repos.hooks]]
+id = "cargo-deny"
+files = '^Cargo\.(toml|lock)$|^\.cargo/deny\.toml$'
+args = [
+    "--all-features",
+    "--locked",
+    "--config", ".cargo/deny.toml",
+    "check", "bans", "licenses", "sources",
+]
+stages = ["pre-push"]

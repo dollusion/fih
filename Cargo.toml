@@ -1,0 +1,17 @@
+[package]
+name = "fih"
+version = "0.1.0"
+edition = "2024"
+# TODO: rust-version =
+description = "Fish in your terminal ><>"
+readme = "README.md"
+# TODO: homepage =
+repository = "https://github.com/dollusion/fih"
+license = "MIT OR Apache-2.0"
+keywords = ["tui", "aquarium", "fish", "terminal", "simulation"]
+categories = ["games", "simulation", "command-line-utilities"]
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"

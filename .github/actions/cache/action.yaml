@@ -1,0 +1,22 @@
+name: cache
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@v6
+      with:
+        path: |
+          ~/.cargo/registry/index/
+          ~/.cargo/registry/cache/
+          ~/.cargo/git/db/
+        key: cargo-deps-${{ hashFiles('**/Cargo.lock') }}
+        restore-keys: |
+          cargo-deps-
+
+    - uses: actions/cache@v6
+      with:
+        path: target/
+        key: cargo-build-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-${{ hashFiles('**/Cargo.lock') }}-${{ github.sha }}
+        restore-keys: |
+          cargo-build-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-${{ hashFiles('**/Cargo.lock') }}-
+          cargo-build-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-

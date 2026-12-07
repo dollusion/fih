@@ -1,0 +1,17 @@
+name: doc
+
+runs:
+  using: composite
+
+  steps:
+    - uses: ./.github/actions/cache
+
+    - shell: bash
+      env:
+        RUSTDOCFLAGS: "-D warnings"
+      run: >
+        cargo doc
+        --no-deps
+        --all-features
+        --keep-going
+        --locked

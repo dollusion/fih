@@ -1,0 +1,14 @@
+name: deny
+description: Run cargo-deny checks
+
+inputs:
+  checks:
+    required: true
+
+runs:
+  using: composite
+
+  steps:
+    - uses: EmbarkStudios/cargo-deny-action@v2
+      with:
+        command: check ${{ inputs.checks }}
