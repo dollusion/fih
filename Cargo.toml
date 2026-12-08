@@ -2,7 +2,7 @@
 name = "fih"
 version = "0.1.0"
 edition = "2024"
-# TODO: rust-version =
+rust-version = "1.88.0"
 description = "Fish in your terminal ><>"
 readme = "README.md"
 # TODO: homepage =
@@ -12,6 +12,9 @@ keywords = ["tui", "aquarium", "fish", "terminal", "simulation"]
 categories = ["games", "simulation", "command-line-utilities"]
 
 [dependencies]
+color-eyre = "0.6.5"
+crossterm = "0.29.0"
+ratatui = "0.30.2"
 
 [lints.rust]
 unsafe_code = "forbid"
