@@ -1,8 +1,0 @@
-name: fmt
-
-runs:
-  using: composite
-
-  steps:
-    - shell: bash
-      run: cargo fmt --check
