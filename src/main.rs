@@ -1,20 +1,17 @@
-use ratatui::{DefaultTerminal, Frame};
+pub(crate) use error::Result;
 
-fn main() -> color_eyre::Result<()> {
+use crate::app::App;
+
+mod app;
+mod error;
+mod event;
+mod ui;
+
+#[tokio::main]
+async fn main() -> crate::Result<()> {
     color_eyre::install()?;
-    ratatui::run(app)?;
-    Ok(())
-}
-
-fn app(terminal: &mut DefaultTerminal) -> std::io::Result<()> {
-    loop {
-        terminal.draw(render)?;
-        if crossterm::event::read()?.is_key_press() {
-            break Ok(());
-        }
-    }
-}
-
-fn render(frame: &mut Frame) {
-    frame.render_widget("Hello, world!", frame.area());
+    let terminal = ratatui::init();
+    let result = App::new().run(terminal).await;
+    ratatui::restore();
+    result
 }
